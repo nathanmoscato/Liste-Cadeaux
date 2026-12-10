@@ -1,0 +1,135 @@
+window.noelGifts = [
+  {
+    "id": "cadeau-01",
+    "name": "Kaworu Nagisa",
+    "category": "Figurines",
+    "note": "Evangelion",
+    "image": "assets/cadeau-01.webp",
+    "url": "https://fr.aliexpress.com/item/1005010653645002.html",
+    "price": null
+  },
+  {
+    "id": "cadeau-02",
+    "name": "Pandora Hearts — There is.",
+    "category": "Artbooks",
+    "note": "Artbook à rechercher sur Vinted",
+    "image": "assets/cadeau-02.webp",
+    "url": null,
+    "price": null,
+    "rare": true
+  },
+  {
+    "id": "cadeau-03",
+    "name": "Gojira — Poster",
+    "category": "Autres articles",
+    "note": "Affiche noire et blanche",
+    "image": "assets/cadeau-03.webp",
+    "url": "https://fr.aliexpress.com/item/1005012251395872.html?spm=a2g0o.productlist.0.0.658766f8Kjf8xE&mp=1&pdp_npi=6%40dis%21EUR%21EUR+23.52%21EUR+11.29%21%21EUR+11.29%21%21%21%4021613bf617968559183093545e0db7%2112000057893126354%21ct%21FR%212779890988%21%211%210%21&gatewayAdapt=glo2fra",
+    "price": null
+  },
+  {
+    "id": "cadeau-04",
+    "name": "Gojira — Poster",
+    "category": "Autres articles",
+    "note": "Affiche illustrée",
+    "image": "assets/cadeau-04.webp",
+    "url": "https://fr.aliexpress.com/item/1005012997015226.html?spm=a2g0o.productlist.0.0.658766f8Kjf8xE&mp=1&pdp_npi=6%40dis%21EUR%21EUR+11.42%21EUR+10.89%21%21EUR+10.89%21%21%21%4021613bf617968559183093545e0db7%2112000059979965679%21ct%21FR%212779890988%21%211%210%21&gatewayAdapt=glo2fra",
+    "price": null
+  },
+  {
+    "id": "cadeau-05",
+    "name": "Gojira — Poster",
+    "category": "Autres articles",
+    "note": "Affiche claire",
+    "image": "assets/cadeau-05.webp",
+    "url": "https://fr.aliexpress.com/item/1005013096868543.html?spm=a2g0o.productlist.0.0.658766f8Kjf8xE&mp=1&pdp_npi=6%40dis%21EUR%21EUR+24.33%21EUR+11.39%21%21EUR+11.39%21%21%21%4021613bf617968559183093545e0db7%2112000060264838336%21ct%21FR%212779890988%21%211%210%21&gatewayAdapt=glo2fra",
+    "price": null
+  },
+  {
+    "id": "cadeau-06",
+    "name": "Gojira — Poster",
+    "category": "Autres articles",
+    "note": "Affiche sur fond noir",
+    "image": "assets/cadeau-06.webp",
+    "url": "https://fr.aliexpress.com/item/1005013096868543.html?spm=a2g0o.productlist.0.0.658766f8Kjf8xE&mp=1&pdp_npi=6%40dis%21EUR%21EUR+23.92%21EUR+11.19%21%21EUR+11.19%21%21%21%4021613bf617968559183093545e0db7%2112000060264838326%21ct%21FR%212779890988%21%211%210%21&gatewayAdapt=glo2fra",
+    "price": null
+  },
+  {
+    "id": "cadeau-07",
+    "name": "Slipknot — Poster",
+    "category": "Autres articles",
+    "note": "Affiche photographique",
+    "image": "assets/cadeau-07.webp",
+    "url": "https://fr.aliexpress.com/item/1005013514429863.html?spm=a2g0o.productlist.0.0.658766f8Kjf8xE&mp=1&pdp_npi=6%40dis%21EUR%21EUR+24.35%21EUR+11.69%21%21EUR+11.69%21%21%21%4021613bf617968559183093545e0db7%2112000061341389681%21ct%21FR%212779890988%21%211%210%21&gatewayAdapt=glo2fra",
+    "price": null
+  },
+  {
+    "id": "cadeau-08",
+    "name": "Slipknot — Poster",
+    "category": "Autres articles",
+    "note": "Affiche avec liste de titres",
+    "image": "assets/cadeau-08.webp",
+    "url": "https://fr.aliexpress.com/item/1005013672057589.html?spm=a2g0o.productlist.0.0.658766f8Kjf8xE&mp=1&pdp_npi=6%40dis%21EUR%21EUR+22.78%21EUR+7.29%21%21EUR+7.29%21%21%21%4021613bf617968559183093545e0db7%2112000061893712055%21ct%21FR%212779890988%21%211%210%21&gatewayAdapt=glo2fra",
+    "price": null
+  },
+  {
+    "id": "cadeau-09",
+    "name": "Seigneur des anneaux — Poster ",
+    "category": "Autres articles",
+    "note": "Affiche fantastique",
+    "image": "assets/cadeau-09.webp",
+    "url": "https://fr.aliexpress.com/item/1005013496124541.html?spm=a2g0o.productlist.0.0.658766f8Kjf8xE&mp=1&pdp_npi=6%40dis%21EUR%21EUR+23.73%21EUR+11.39%21%21EUR+11.39%21%21%21%4021613bf617968559183093545e0db7%2112000061300292741%21ct%21FR%212779890988%21%211%210%21&gatewayAdapt=glo2fra",
+    "price": null
+  },
+  {
+    "id": "cadeau-10",
+    "name": "Monster — Poster",
+    "category": "Autres articles",
+    "note": "Affiche illustrée",
+    "image": "assets/cadeau-10.webp",
+    "url": "https://fr.aliexpress.com/item/1005012836116985.html?spm=a2g0o.productlist.0.0.658766f8Kjf8xE&mp=1&pdp_npi=6%40dis%21EUR%21EUR+24.35%21EUR+11.69%21%21EUR+11.69%21%21%21%4021613bf617968559183093545e0db7%2112000059490112785%21ct%21FR%212779890988%21%211%210%21&gatewayAdapt=glo2fra",
+    "price": null
+  },
+  {
+    "id": "cadeau-11",
+    "name": "Happiness",
+    "category": "Mangas",
+    "note": "Tomes 7 à 10",
+    "image": "assets/cadeau-11.webp",
+    "url": null,
+    "price": null,
+    "volumes": [
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "id": "cadeau-12",
+    "name": "Neon Genesis Evangelion",
+    "category": "Mangas",
+    "note": "Perfect Edition",
+    "image": "assets/cadeau-12.webp",
+    "url": null,
+    "price": null
+  },
+  {
+    "id": "cadeau-13",
+    "name": "Death Note",
+    "category": "Mangas",
+    "note": "Tomes du manga",
+    "image": "assets/cadeau-13.webp",
+    "url": null,
+    "price": null
+  },
+  {
+    "id": "cadeau-14",
+    "name": "Les Fleurs du mal",
+    "category": "Mangas",
+    "note": "Tomes du manga",
+    "image": "assets/cadeau-14.webp",
+    "url": null,
+    "price": null
+  }
+];
