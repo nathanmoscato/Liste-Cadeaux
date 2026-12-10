@@ -179,3 +179,17 @@ footer { border-top:1px solid #d9bf8999; background:radial-gradient(ellipse at 2
 .brand-mark .crest-star { fill:#ffe4a8; stroke:none; }
 .brand-mark .crest-tree { fill:#f5efdd; stroke:none; }
 @media(max-width:600px) { .brand .brand-mark { width:27px; height:32px; } }
+
+/* Mobile : l'illustration remplit la bannière (cover) au lieu d'être réduite en bande (contain). */
+@media(max-width:600px) {
+  .hero .landscape,
+  .intro-active .hero .landscape {
+    inset: 0 0 34% 0;
+    width: 100%;
+    height: auto;
+    background-size: cover;
+    background-position: 72% center;
+    -webkit-mask-image: linear-gradient(#000 62%, transparent);
+    mask-image: linear-gradient(#000 62%, transparent);
+  }
+}
