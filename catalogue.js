@@ -131,5 +131,45 @@ window.noelGifts = [
     "image": "assets/cadeau-14.webp",
     "url": null,
     "price": null
+  },
+  {
+    "id": "cadeau-15",
+    "name": "Elden Ring – Shadow of the Erdtree",
+    "category": "Jeux vidéo",
+    "note": "DLC PC · Steam Europe",
+    "image": "assets/cadeau-15.jpg",
+    "shop": "Instant Gaming",
+    "url": "https://www.instant-gaming.com/fr/13652-acheter-elden-ring-l-ombre-de-l-arbre-monde-pc-jeu-steam-europe/",
+    "price": null
+  },
+  {
+    "id": "cadeau-16",
+    "name": "Peluche Poro K/DA Firestarter",
+    "category": "Peluches",
+    "note": "League of Legends · Boîte surprise Youtooz",
+    "image": "assets/cadeau-16%20.webp",
+    "shop": "Riot Games",
+    "url": "https://merch.riotgames.com/fr-fr/product/youtooz-kda-firestarter-poro-plush-blind-box/",
+    "price": null
+  },
+  {
+    "id": "cadeau-17",
+    "name": "Peluche Tibbers",
+    "category": "Peluches",
+    "note": "League of Legends",
+    "image": "assets/cadeau-17.webp",
+    "shop": "Riot Games",
+    "url": "https://merch.riotgames.com/fr-fr/product/tibbers-plush/",
+    "price": null
+  },
+  {
+    "id": "cadeau-18",
+    "name": "Peluche Gromp",
+    "category": "Peluches",
+    "note": "League of Legends",
+    "image": "assets/cadeau-18.webp",
+    "shop": "Riot Games",
+    "url": "https://merch.riotgames.com/fr-fr/product/gromp-plush/",
+    "price": null
   }
 ];

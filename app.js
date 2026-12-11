@@ -166,7 +166,7 @@ $('#share').onclick=async()=>{
   catch(err){if(err.name==='AbortError')return;openDialog('<div class="message-box"><h2>Partager la liste</h2><p>Copie ce lien pour envoyer la liste à tes proches.</p><input aria-label="Lien de la liste" readonly value="'+esc(url.href)+'"></div>',$('#share'));$('input',panel).select();}
 };
 let gifts=[],category='Tout',renderObserver;
-const formCategories=['Tout','Figurines','Mangas','Artbooks','Autres articles'];
+const formCategories=['Tout','Figurines','Mangas','Artbooks','Jeux vidéo','Peluches','Autres articles'];
 const normalize=str=>str.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function renderFilters(){
   $('#filters').innerHTML=formCategories.map(x=>'<button type="button" aria-pressed="'+(x===category)+'" data-filter="'+esc(x)+'">'+esc(x)+'</button>').join('');
@@ -179,7 +179,7 @@ function renderCards(){
   if(sort==='az')list.sort((a,b)=>a.name.localeCompare(b.name,'fr'));
   if(sort==='low'||sort==='high')list.sort((a,b)=>{if(a.price==null)return b.price==null?0:1;if(b.price==null)return -1;return sort==='low'?a.price-b.price:b.price-a.price;});
   $('#result-count').textContent=list.length+' cadeau'+(list.length>1?'x':'');$('#empty').hidden=!!list.length;
-  $('#grid').innerHTML=list.map(g=>'<article class="card" data-id="'+g.id+'"><button class="photo" data-detail aria-label="Découvrir '+esc(g.name)+'" style="--back:url('+g.image+')"><img loading="lazy" decoding="async" src="'+g.image+'" alt="'+esc(g.name)+'">'+(g.rare?'<span class="rare">✧ Pièce rare</span>':'')+'</button><div class="card-body"><span class="category">'+esc(g.category)+'</span><h3>'+esc(g.name)+'</h3><p class="note">'+esc(g.note)+(priceText(g)?' · '+priceText(g):'')+'</p><div class="card-links"><button data-detail>Voir le cadeau</button>'+(g.url?'<a href="'+esc(g.url)+'" target="_blank" rel="noopener noreferrer">AliExpress</a>':'')+'</div></div></article>').join('');
+  $('#grid').innerHTML=list.map(g=>'<article class="card" data-id="'+g.id+'"><button class="photo" data-detail aria-label="Découvrir '+esc(g.name)+'" style="--back:url('+g.image+')"><img loading="lazy" decoding="async" src="'+g.image+'" alt="'+esc(g.name)+'">'+(g.rare?'<span class="rare">✧ Pièce rare</span>':'')+'</button><div class="card-body"><span class="category">'+esc(g.category)+'</span><h3>'+esc(g.name)+'</h3><p class="note">'+esc(g.note)+(priceText(g)?' · '+priceText(g):'')+'</p><div class="card-links"><button data-detail>Voir le cadeau</button>'+(g.url?'<a href="'+esc(g.url)+'" target="_blank" rel="noopener noreferrer">'+esc(g.shop || 'AliExpress')+'</a>':'')+'</div></div></article>').join('');
   renderObserver?.disconnect();
   renderObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('reveal');renderObserver.unobserve(entry.target);}}));
   for (const c of $('#grid').children)renderObserver.observe(c);
@@ -197,7 +197,7 @@ $('#grid').addEventListener('pointerout',e=>{const c=e.target.closest('.card');i
 document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement){const el=document.createElement('span');el.className='fallback';el.textContent='✧  Visuel à venir';e.target.replaceWith(el);}},true);
 function openGift(g,trigger){
   const description=g.rare?'Cet artbook est difficile à trouver. Il est à rechercher sur Vinted.':g.volumes?'Les tomes 7, 8, 9 et 10 sont sur ma liste.':g.note;
-  openDialog('<div class="detail-layout"><div class="detail-photo" style="--back:url('+g.image+')"><img src="'+g.image+'" alt="'+esc(g.name)+'"></div><div class="detail-info"><span class="category">'+esc(g.category)+(g.rare?' · Pièce rare':'')+'</span><h2 id="detail-title">'+esc(g.name)+'</h2><p>'+esc(description)+'</p>'+(priceText(g)?'<p>'+priceText(g)+'</p>':'')+(g.url?'<a class="outline" href="'+esc(g.url)+'" target="_blank" rel="noopener noreferrer">Voir sur AliExpress</a>':'')+(g.rare?'<button class="outline" id="copy-title">Copier le titre pour Vinted</button>':'')+'</div></div>',trigger);
+  openDialog('<div class="detail-layout"><div class="detail-photo" style="--back:url('+g.image+')"><img src="'+g.image+'" alt="'+esc(g.name)+'"></div><div class="detail-info"><span class="category">'+esc(g.category)+(g.rare?' · Pièce rare':'')+'</span><h2 id="detail-title">'+esc(g.name)+'</h2><p>'+esc(description)+'</p>'+(priceText(g)?'<p>'+priceText(g)+'</p>':'')+(g.url?'<a class="outline" href="'+esc(g.url)+'" target="_blank" rel="noopener noreferrer">Voir sur '+esc(g.shop || 'AliExpress')+'</a>':'')+(g.rare?'<button class="outline" id="copy-title">Copier le titre pour Vinted</button>':'')+'</div></div>',trigger);
   if(g.rare)$('#copy-title').onclick=async()=>{try{await navigator.clipboard.writeText('Pandora Hearts There is');$('#copy-title').textContent='Titre copié';}catch{$('#copy-title').outerHTML='<input aria-label="Titre à copier" readonly value="Pandora Hearts There is">';$('.detail-info input').select();}};
 }
 async function loadGifts(){
