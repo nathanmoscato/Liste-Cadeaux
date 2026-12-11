@@ -166,7 +166,7 @@ $('#share').onclick=async()=>{
   catch(err){if(err.name==='AbortError')return;openDialog('<div class="message-box"><h2>Partager la liste</h2><p>Copie ce lien pour envoyer la liste à tes proches.</p><input aria-label="Lien de la liste" readonly value="'+esc(url.href)+'"></div>',$('#share'));$('input',panel).select();}
 };
 let gifts=[],category='Tout',renderObserver;
-const formCategories=['Tout','Figurines','Mangas','Artbooks','Jeux vidéo','Peluches','Autres articles'];
+const formCategories=['Tout','Mangas','Artbooks','Jeux vidéo','Peluches','Informatique','Autres articles'];
 const normalize=str=>str.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function renderFilters(){
   $('#filters').innerHTML=formCategories.map(x=>'<button type="button" aria-pressed="'+(x===category)+'" data-filter="'+esc(x)+'">'+esc(x)+'</button>').join('');

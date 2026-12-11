@@ -1,14 +1,5 @@
 window.noelGifts = [
   {
-    "id": "cadeau-01",
-    "name": "Kaworu Nagisa",
-    "category": "Figurines",
-    "note": "Evangelion",
-    "image": "assets/cadeau-01.webp",
-    "url": "https://fr.aliexpress.com/item/1005010653645002.html",
-    "price": null
-  },
-  {
     "id": "cadeau-02",
     "name": "Pandora Hearts — There is.",
     "category": "Artbooks",
@@ -170,6 +161,56 @@ window.noelGifts = [
     "image": "assets/cadeau-18.webp",
     "shop": "Riot Games",
     "url": "https://merch.riotgames.com/fr-fr/product/gromp-plush/",
+    "price": null
+  },
+  {
+    "id": "cadeau-19",
+    "name": "Raspberry Pi 4 Modèle B",
+    "category": "Informatique",
+    "note": "2 Go de RAM",
+    "image": "assets/cadeau-19.webp",
+    "shop": "Kubii",
+    "url": "https://www.kubii.com/fr/cartes-nano-ordinateurs/2771-raspberry-pi-4-modele-b-2gb-5056561800332.html",
+    "price": null
+  },
+  {
+    "id": "cadeau-20",
+    "name": "Switch réseau",
+    "category": "Informatique",
+    "note": "Commutateur Ethernet",
+    "image": "assets/cadeau-20.jpg",
+    "shop": "eBay",
+    "url": "https://www.ebay.fr/itm/136535539288",
+    "price": null
+  },
+  {
+    "id": "cadeau-21",
+    "name": "Routeur Wi-Fi",
+    "category": "Informatique",
+    "note": "Routeur compact à deux antennes",
+    "image": "assets/cadeau-21.avif",
+    "shop": "Amazon",
+    "url": "https://www.amazon.fr/dp/B09N72FMH5/?smid=A2EW9KKDYQK64I&tag=idealocom-mp-21&linkCode=asn&creative=6742&camp=1638&creativeASIN=B09N72FMH5&ascsubtag=2026-12-11_3212388985c3d9b69f141ee87a97ab3c9e1666c18b427a7caefadb8a8fc361f4&th=1",
+    "price": null
+  },
+  {
+    "id": "cadeau-22",
+    "name": "M5StickS3",
+    "category": "Informatique",
+    "note": "Module M5Stack",
+    "image": "assets/cadeau-22.jpg",
+    "shop": "Go Tronic",
+    "url": "https://www.gotronic.fr/art-module-m5sticks3-49892.htm",
+    "price": null
+  },
+  {
+    "id": "cadeau-23",
+    "name": "ESP32-C5-DevKitC-1-N8R8",
+    "category": "Informatique",
+    "note": "Carte de développement Espressif",
+    "image": "assets/cadeau-23.webp",
+    "shop": "Mouser",
+    "url": "https://www.mouser.fr/fr/ProductDetail/Espressif-Systems/ESP32-C5-DevKitC-1-N8R8?qs=6avfeC6zeS67aD1hu9NHBw%3D%3D",
     "price": null
   }
 ];
