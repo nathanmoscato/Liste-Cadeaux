@@ -193,3 +193,13 @@ footer { border-top:1px solid #d9bf8999; background:radial-gradient(ellipse at 2
     mask-image: linear-gradient(#000 62%, transparent);
   }
 }
+
+.group-title {
+  grid-column: 1 / -1;
+  margin: 1.3rem 0 0;
+  padding-bottom: .45rem;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  border-bottom: 1px solid #bdcdbf;
+  color: var(--pine);
+}
+.price-key { color: #52665a; font-size: .9rem; }

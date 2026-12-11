@@ -166,23 +166,38 @@ $('#share').onclick=async()=>{
   catch(err){if(err.name==='AbortError')return;openDialog('<div class="message-box"><h2>Partager la liste</h2><p>Copie ce lien pour envoyer la liste à tes proches.</p><input aria-label="Lien de la liste" readonly value="'+esc(url.href)+'"></div>',$('#share'));$('input',panel).select();}
 };
 let gifts=[],category='Tout',renderObserver;
-const formCategories=['Tout','Mangas','Artbooks','Jeux vidéo','Peluches','Informatique','Autres articles'];
+const formCategories=['Tout', ...new Set((portable?.gifts ?? window.noelGifts).map(g => g.category))];
 const normalize=str=>str.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function renderFilters(){
   $('#filters').innerHTML=formCategories.map(x=>'<button type="button" aria-pressed="'+(x===category)+'" data-filter="'+esc(x)+'">'+esc(x)+'</button>').join('');
 }
 $('#filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;category=b.dataset.filter;for(const f of $('#filters').children)f.setAttribute('aria-pressed',String(f===b));renderCards();};
-function priceText(g){return Number.isFinite(g.price)?new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(g.price):'';}
+const euros = new Intl.NumberFormat('fr-FR', {style:'currency', currency:'EUR'});
+function priceText(g) {
+  if (!Number.isFinite(g.price)) return '';
+  const amount = (g.estimated ? '≈ ' : '') + euros.format(g.price);
+  return g.unit ? amount + ' · ' + esc(g.unit) : amount;
+}
 function renderCards(){
   const q=normalize($('#query').value.trim()),sort=$('#sort').value;
   const list=gifts.filter(g=>(category==='Tout'||category===g.category)&&normalize([g.name,g.note,g.category].join(' ')).includes(q));
   if(sort==='az')list.sort((a,b)=>a.name.localeCompare(b.name,'fr'));
   if(sort==='low'||sort==='high')list.sort((a,b)=>{if(a.price==null)return b.price==null?0:1;if(b.price==null)return -1;return sort==='low'?a.price-b.price:b.price-a.price;});
   $('#result-count').textContent=list.length+' cadeau'+(list.length>1?'x':'');$('#empty').hidden=!!list.length;
-  $('#grid').innerHTML=list.map(g=>'<article class="card" data-id="'+g.id+'"><button class="photo" data-detail aria-label="Découvrir '+esc(g.name)+'" style="--back:url('+g.image+')"><img loading="lazy" decoding="async" src="'+g.image+'" alt="'+esc(g.name)+'">'+(g.rare?'<span class="rare">✧ Pièce rare</span>':'')+'</button><div class="card-body"><span class="category">'+esc(g.category)+'</span><h3>'+esc(g.name)+'</h3><p class="note">'+esc(g.note)+(priceText(g)?' · '+priceText(g):'')+'</p><div class="card-links"><button data-detail>Voir le cadeau</button>'+(g.url?'<a href="'+esc(g.url)+'" target="_blank" rel="noopener noreferrer">'+esc(g.shop || 'AliExpress')+'</a>':'')+'</div></div></article>').join('');
+  const card = g => '<article class="card" data-id="'+g.id+'"><button class="photo" data-detail aria-label="Découvrir '+esc(g.name)+'" style="--back:url('+g.image+')"><img loading="lazy" decoding="async" src="'+g.image+'" alt="'+esc(g.name)+'">'+(g.rare?'<span class="rare">✧ Pièce rare</span>':'')+'</button><div class="card-body"><span class="category">'+esc(g.category)+'</span><h3>'+esc(g.name)+'</h3><p class="note">'+esc(g.note)+(priceText(g)?' · '+priceText(g):'')+'</p><div class="card-links"><button data-detail>Voir le cadeau</button>'+(g.url?'<a href="'+esc(g.url)+'" target="_blank" rel="noopener noreferrer">'+esc(g.shop || 'AliExpress')+'</a>':'')+'</div></div></article>';
+  const grid = $('#grid');
+  if (category === 'Tout' && sort === 'source') {
+    grid.innerHTML = formCategories.slice(1).map(label => {
+      const items = list.filter(g => g.category === label);
+      if (!items.length) return '';
+      return '<h3 class="group-title">' + esc(label) + '</h3>' + items.map(card).join('');
+    }).join('');
+  } else {
+    grid.innerHTML = list.map(card).join('');
+  }
   renderObserver?.disconnect();
   renderObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('reveal');renderObserver.unobserve(entry.target);}}));
-  for (const c of $('#grid').children)renderObserver.observe(c);
+  for (const c of grid.querySelectorAll('.card'))renderObserver.observe(c);
 }
 function reset(){category='Tout';$('#query').value='';$('#sort').value='source';renderFilters();renderCards();}
 $('#reset').onclick=reset;$('#query').oninput=renderCards;$('#sort').onchange=renderCards;
